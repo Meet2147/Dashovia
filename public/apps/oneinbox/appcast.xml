@@ -5,6 +5,15 @@
     <link>https://www.dashovia.com/apps/oneinbox/</link>
     <language>en</language>
     <item>
+      <title>OneInbox 0.1.2</title>
+      <pubDate>Tue, 01 Dec 2026 13:18:21 GMT</pubDate>
+      <sparkle:version>4</sparkle:version>
+      <sparkle:shortVersionString>0.1.2</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<p>Fixes a crash after the free trial ends, makes license checks more reliable, and improves unread counts.</p>]]></description>
+      <enclosure url="https://github.com/Meet2147/Dashovia/releases/download/oneinbox-v0.1.2-b4/OneInbox-0.1.2.dmg" sparkle:edSignature="hpZSoZ00hu7T4ouR2fY9KR++jhmDicNI/XojdR42kTc2u+sXxFY/h8L7q51TSTOC6NRMnN2gvTsYu/goPt30AA==" length="43288203" type="application/octet-stream"/>
+    </item>
+    <item>
       <title>OneInbox 0.1.1</title>
       <pubDate>Sat, 28 Nov 2026 07:47:50 GMT</pubDate>
       <sparkle:version>3</sparkle:version>
