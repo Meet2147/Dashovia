@@ -60,14 +60,21 @@
 <script>
   // Dodo appends ?status=… to the redirect. Only a fixed set of values changes the copy;
   // nothing from the URL is ever written into the page.
+  // Payments end "succeeded"; subscriptions (Pro) end "active".
   (function () {
     var status = new URLSearchParams(location.search).get("status");
-    if (status && status !== "succeeded") {
-      document.getElementById("title").textContent = "Payment not completed";
-      document.getElementById("sub").textContent = "Your payment didn't go through, and you haven't been charged.";
-      document.getElementById("body").textContent = "You can try again from the OneInbox page, or email contact@dashovia.app if something looks wrong.";
-    } else if (status === "succeeded") {
-      document.getElementById("sub").textContent = "Payment received. Welcome to OneInbox.";
+    function say(id, text) { document.getElementById(id).textContent = text; }
+    if (status === "succeeded" || status === "active") {
+      say("sub", "Payment received. Welcome to OneInbox.");
+    } else if (["failed", "cancelled", "expired", "requires_payment_method"].indexOf(status) !== -1) {
+      say("title", "Payment not completed");
+      say("sub", "Your payment didn't go through.");
+      say("body", "You can try again from the OneInbox page, or email contact@dashovia.app if something looks wrong.");
+    } else if (status) {
+      // Still processing, or a status we don't know: never claim it failed.
+      say("title", "We're confirming your payment");
+      say("sub", "This can take a few minutes. Please don't pay again yet.");
+      say("body", "You'll get an email from Dodo Payments with your license key once it's confirmed. If it doesn't arrive within an hour, check your spam folder or email contact@dashovia.app.");
     }
   })();
 </script>
