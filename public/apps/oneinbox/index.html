@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://api.producthunt.com; media-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OneInbox — Every message. One quiet place. For Mac.</title>
@@ -74,6 +74,8 @@
   .hero .lede { max-width:34em; margin:0 auto; }
   .cta { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:16px; margin-top:36px; }
   .cta-note { margin-top:16px; }
+  .ph-badge { display:inline-block; margin-top:24px; line-height:0; border-radius:10px; }
+  .ph-badge img { display:block; width:250px; height:54px; }
   .shot { position:relative; margin:70px auto 0; max-width:1080px; padding:10px; border-radius:22px; background:var(--glass-2); border:1px solid var(--line); box-shadow:0 0 140px -30px var(--glow), 0 40px 90px -30px rgba(0,0,0,.8); }
   .shot video, .shot img { width:100%; border-radius:14px; background:#0B0B1A; }
 
@@ -227,6 +229,7 @@
         <a class="btn download" href="/apps/oneinbox/download/">Download free</a>
       </div>
       <p class="faint cta-note">Free for 3 days, everything unlocked. Then $19 one-time, or Pro at $39 a year. macOS 15 or later.</p>
+      <a class="ph-badge" href="https://www.producthunt.com/products/oneinbox-c02abe09-0c45-461f-a0bd-dbbf15954ba4?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-oneinbox-3" target="_blank" rel="noopener noreferrer"><img alt="OneInbox on Product Hunt" width="250" height="54" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1336332&amp;theme=dark"></a>
       <div class="shot" id="film">
         <video id="demo" src="/apps/oneinbox/launch.mp4" poster="/apps/oneinbox/launch-poster.jpg" width="1920" height="1080"
                autoplay muted loop playsinline controls preload="auto"
