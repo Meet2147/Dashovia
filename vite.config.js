@@ -6,4 +6,12 @@ import glsl from 'vite-plugin-glsl'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(),  tailwindcss(), glsl()],
+  build: {
+    rollupOptions: {
+      input: {
+        main: 'index.html',
+        chrome: 'chrome-extensions/index.html',
+      },
+    },
+  },
 })
