@@ -26,6 +26,11 @@ services:
       - path: /apps/oneinbox/*
         name: Permissions-Policy
         value: "camera=(), microphone=(), geolocation=(), payment=()"
+      # Not the app: a small HTML page that sends people to their invite. It must stay here, because
+      # Render keeps serving a deleted file from earlier deploys (the open APK used to be at this path).
+      - path: /apps/dori/DORI.apk
+        name: Content-Type
+        value: text/html; charset=utf-8
       - path: /*
         name: Strict-Transport-Security
         value: max-age=31536000
