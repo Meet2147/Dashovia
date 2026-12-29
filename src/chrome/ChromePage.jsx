@@ -2,6 +2,7 @@ import { ArrowUpRight } from "lucide-react"
 import Navbar from "../components/Navbar"
 import Contact from "../components/Contact"
 import { chromeExtensions } from "../data/chromeExtensions"
+import { useHashScroll } from "../useHashScroll"
 import WoodshedDemo from "./WoodshedDemo"
 import NahDemo from "./NahDemo"
 import CarbonCopyDemo from "./CarbonCopyDemo"
@@ -9,6 +10,8 @@ import CarbonCopyDemo from "./CarbonCopyDemo"
 const demos = { woodshed: WoodshedDemo, nah: NahDemo, "carbon-copy": CarbonCopyDemo }
 
 export default function ChromePage() {
+  useHashScroll()
+
   return (
     <div className="min-h-screen overflow-x-clip">
       <Navbar current="/chrome-extensions/" />
@@ -60,7 +63,7 @@ function Extension({ extension, flip }) {
             <Features title="With the pass" items={extension.pass} />
           </div>
 
-          <div className="mt-8">
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
             {extension.storeUrl ? (
               <a href={extension.storeUrl} target="_blank" rel="noreferrer" className="btn btn-tomato">
                 Add to Chrome
@@ -71,6 +74,12 @@ function Extension({ extension, flip }) {
                 Coming soon
               </span>
             )}
+            <a
+              href={`/chrome/${extension.slug}/privacy/`}
+              className="py-2 text-[15px] font-semibold underline underline-offset-4 hover:text-tomato"
+            >
+              Privacy<span className="sr-only"> policy for {extension.name}</span>
+            </a>
           </div>
         </div>
 
